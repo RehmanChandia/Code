@@ -1,46 +1,21 @@
-#ifndef CLASS_H
-#define CLASS_H
+#ifndef NAME_H
+#define NAME_H
+
 #include <iostream>
 using namespace std;
-class A{
-    int ANum{0};
-    protected:
-    void print(){
-        cout<<"ANum = "<<ANum<<endl;
-    }
-    public:
-   A(int n)
-{
-    ANum = n;
-}
-};
-class B {
-    char BChar{};
-    protected:
-    void print(){
-        cout<<"BChar = "<<BChar<<endl;
-    }
-    public:
-    B(char c)
-{
-    BChar = c;
-}
-};
-class C : public A, public B {
-    double CNum{};
-    public:
-    C(double d, char ch, int n)
-    : A(n), B(ch), CNum(d)
-{
-    
-}
-void print()
-{
-    B::print();
 
-    cout << "CNum = " << CNum << endl;
+class Name {
+private:
+    char* firstName;
+    char middleInitial;
+    char* lastName;
 
-    A::print();
-}
+public:
+    Name(const char*, char, const char*);
+    Name(const Name&);
+    ~Name();
+
+    friend ostream& operator<<(ostream&, const Name&);
 };
+
 #endif
